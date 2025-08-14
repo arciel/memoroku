@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Memoroku Settings</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f8f9fa;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #007bff;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .radio-option:hover {
+            background: #f8f9fa;
+        }
+        
+        .radio-option.selected {
+            border-color: #007bff;
+            background: #e7f3ff;
+        }
+        
+        .radio-option input[type="radio"] {
+            margin: 0;
+        }
+        
+        .radio-content {
+            flex: 1;
+        }
+        
+        .radio-title {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        
+        .radio-description {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .domain-list {
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            min-height: 120px;
+            max-height: 200px;
+            overflow-y: auto;
+            background: white;
+        }
+        
+        .domain-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-bottom: 1px solid #f1f3f4;
+        }
+        
+        .domain-item:last-child {
+            border-bottom: none;
+        }
+        
+        .domain-name {
+            font-family: monospace;
+            font-size: 13px;
+        }
+        
+        .domain-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-sm {
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: #0056b3;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover:not(:disabled) {
+            background: #c82333;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background: #545b62;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .input-group .form-control {
+            flex: 1;
+        }
+        
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .mode-specific {
+            margin-top: 16px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .wildcard-help {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        
+        code {
+            background: #e9ecef;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⚙️ Memoroku Settings</div>
+        <div class="subtitle">Configure web page archiving behavior</div>
+    </div>
+    
+    <div id="status" class="status hidden"></div>
+    
+    <!-- Archive Mode Section -->
+    <div class="section">
+        <div class="section-title">
+            🎯 Archive Mode
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Choose which pages to archive:</label>
+            
+            <div class="radio-group">
+                <label class="radio-option" data-mode="all">
+                    <input type="radio" name="archiveMode" value="all">
+                    <div class="radio-content">
+                        <div class="radio-title">Archive All Pages</div>
+                        <div class="radio-description">Archives every page you visit (current behavior)</div>
+                    </div>
+                </label>
+                
+                <label class="radio-option" data-mode="allowlist">
+                    <input type="radio" name="archiveMode" value="allowlist">
+                    <div class="radio-content">
+                        <div class="radio-title">Allowlist Only</div>
+                        <div class="radio-description">Only archive pages from specified domains</div>
+                    </div>
+                </label>
+                
+                <label class="radio-option" data-mode="blocklist">
+                    <input type="radio" name="archiveMode" value="blocklist">
+                    <div class="radio-content">
+                        <div class="radio-title">Block Specified Domains</div>
+                        <div class="radio-description">Archive all pages except from specified domains</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Allowlist Section -->
+    <div class="section mode-specific" id="allowlistSection">
+        <div class="section-title">
+            ✅ Allowed Domains
+        </div>
+        
+        <p>Only pages from these domains will be archived:</p>
+        
+        <div class="domain-list" id="allowlistDomains">
+            <div class="empty-state">No domains added yet</div>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" id="allowlistInput" class="form-control" placeholder="example.com or *.github.com">
+            <button id="addAllowlist" class="btn btn-primary">Add Domain</button>
+        </div>
+        
+        <div class="wildcard-help">
+            💡 <strong>Tip:</strong> Use <code>*</code> for wildcards. Examples: <code>*.google.com</code> matches all Google subdomains, <code>github.com</code> matches exactly.
+        </div>
+    </div>
+    
+    <!-- Blocklist Section -->
+    <div class="section mode-specific" id="blocklistSection">
+        <div class="section-title">
+            🚫 Blocked Domains
+        </div>
+        
+        <p>Pages from these domains will NOT be archived:</p>
+        
+        <div class="domain-list" id="blocklistDomains">
+            <div class="empty-state">No domains blocked yet</div>
+        </div>
+        
+        <div class="input-group">
+            <input type="text" id="blocklistInput" class="form-control" placeholder="ads.example.com or *.social-media.com">
+            <button id="addBlocklist" class="btn btn-primary">Add Domain</button>
+        </div>
+        
+        <div class="wildcard-help">
+            💡 <strong>Tip:</strong> Use <code>*</code> for wildcards. Examples: <code>*.facebook.com</code> blocks all Facebook subdomains.
+        </div>
+    </div>
+    
+    <!-- Advanced Settings -->
+    <div class="section">
+        <div class="section-title">
+            🔧 Advanced Settings
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">
+                <input type="checkbox" id="autoArchive" style="margin-right: 8px;">
+                Enable automatic archiving
+            </label>
+            <div class="radio-description">When disabled, pages will only be archived manually via the popup button</div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="archiveDelay">Archive delay (milliseconds):</label>
+            <input type="number" id="archiveDelay" class="form-control" min="0" max="10000" step="100" 
+                   title="Delay before archiving a page after it loads">
+        </div>
+    </div>
+    
+    <!-- Actions -->
+    <div class="actions">
+        <button id="saveSettings" class="btn btn-primary">💾 Save Settings</button>
+        <button id="resetSettings" class="btn btn-secondary">🔄 Reset to Defaults</button>
+        <button id="backToExtension" class="btn btn-secondary">← Back to Extension</button>
+    </div>
+
+    <script type="module" src="settings-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Memoroku - Web Archiver",
+  "version": "1.0.0",
+  "description": "Automatically archive web pages to local SQLite database",
+  
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  
+  "host_permissions": [
+    "http://localhost/*"
+  ],
+  
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Memoroku Archiver"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "memoroku@totorum.moe",
+      "strict_min_version": "58.0"
+    }
+  }
+}

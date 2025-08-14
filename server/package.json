@@ -1,0 +1,18 @@
+{
+  "name": "memoroku-server",
+  "version": "1.0.0",
+  "description": "Local server for Memoroku web archiver extension",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "bun run index.js",
+    "dev": "bun --watch run index.js",
+    "init-db": "bun run init-database.js"
+  },
+  "keywords": ["web-archiver", "sqlite", "bun", "webextension"],
+  "author": "Memoroku",
+  "license": "MIT",
+  "dependencies": {
+    "hono": "^4.9.1"
+  }
+}
